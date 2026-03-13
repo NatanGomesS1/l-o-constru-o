@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Léo e Cia – Orçamento sem compromisso para sua obra</title>
+    <!-- Fonte mais moderna e leve -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para ícones consistentes (substitui emojis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #fcfcfc;
+            color: #1e2b37;
+        }
+
+        /* cores refinadas */
+        :root {
+            --primary: #d4a017;
+            --primary-dark: #b8860b;
+            --secondary: #1a2a3a;
+            --secondary-light: #233a4a;
+            --text-dark: #1e2b37;
+            --text-light: #f9f9f9;
+            --gray-bg: #f3f6f9;
+        }
+
+        /* HEADER + LOGO */
+        .header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 16px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            margin-right: 6px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .header-contact {
+            background: rgba(255,255,255,0.1);
+            padding: 10px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            border: 1px solid var(--primary);
+        }
+        .header-contact i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        /* HERO com contraste e hierarquia */
+        .hero {
+            background: linear-gradient(rgba(10, 20, 28, 0.92), rgba(10, 20, 28, 0.92)), url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center 30%;
+            padding: 80px 5%;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: stretch;
+        }
+
+        .hero-pain h2 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-pain h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: white;
+            margin-bottom: 25px;
+        }
+
+        .hero-pain h1 span {
+            color: var(--primary);
+            border-bottom: 4px solid var(--primary);
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .pain-points {
+            margin: 35px 0;
+        }
+
+        .pain-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .pain-item .icon {
+            background-color: var(--primary);
+            color: var(--secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .hero-solution {
+            background: rgba(26, 42, 58, 0.8);
+            backdrop-filter: blur(12px);
+            padding: 40px 35px;
+            border-radius: 24px;
+            border: 1px solid rgba(212, 160, 23, 0.5);
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-solution h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-solution p {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+        }
+
+        .solution-features {
+            margin-bottom: 30px;
+            flex: 1;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: #f0f0f0;
+            font-weight: 500;
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 18px 10px;
+            background-color: var(--primary);
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(212, 160, 23, 0.3);
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            color: white;
+            border-color: white;
+        }
+
+        /* SEÇÕES com títulos */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+        .section-title span {
+            color: var(--primary);
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 5px;
+        }
+
+        /* DEPOIMENTOS */
+        .testimonials {
+            max-width: 1280px;
+            margin: 80px auto;
+            padding: 0 5%;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            position: relative;
+            transition: 0.2s;
+            border: 1px solid #eee;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-card .quote {
+            color: var(--primary);
+            font-size: 4rem;
+            position: absolute;
+            top: 0px;
+            right: 20px;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #2c3e4f;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-image {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--secondary);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .stars i {
+            color: #ffb800;
+            margin-right: 2px;
+        }
+
+        /* SERVIÇOS */
+        .services {
+            background-color: var(--secondary);
+            color: white;
+            padding: 80px 5%;
+        }
+        .services-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .service-item {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(4px);
+            padding: 35px 20px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid rgba(212,160,23,0.3);
+            transition: 0.2s;
+        }
+        .service-item:hover {
+            background: rgba(212,160,23,0.15);
+            border-color: var(--primary);
+        }
+        .service-item i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .service-item h3 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+        }
+        .service-item p {
+            color: #ccc;
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 0 5%;
+        }
+
+        .faq-item {
+            margin-bottom: 12px;
+            border: 1px solid #dde3e9;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .faq-question {
+            background-color: white;
+            padding: 20px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.1s;
+        }
+        .faq-question:hover {
+            background-color: var(--gray-bg);
+        }
+        .faq-question i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+
+        .faq-answer {
+            padding: 0 25px 20px 25px;
+            display: none;
+            line-height: 1.6;
+            color: #2d4255;
+        }
+
+        /* URGÊNCIA */
+        .urgency {
+            background: linear-gradient(120deg, #f0b90b, #d4a017);
+            padding: 60px 5%;
+            text-align: center;
+            color: var(--secondary);
+        }
+        .urgency h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        .urgency p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+        .btn-light {
+            background-color: var(--secondary);
+            color: white;
+            padding: 16px 48px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .btn-light:hover {
+            background-color: black;
+            border-color: white;
+        }
+
+        /* FORMULÁRIO FINAL */
+        .final-cta {
+            padding: 80px 5%;
+            background: var(--gray-bg);
+        }
+        .final-container {
+            max-width: 620px;
+            margin: 0 auto;
+            background: white;
+            padding: 45px 40px;
+            border-radius: 32px;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.05);
+        }
+        .final-container h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 16px 18px;
+            border: 1.5px solid #dde3e9;
+            border-radius: 16px;
+            font-size: 1rem;
+            background: white;
+            transition: 0.1s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212,160,23,0.2);
+        }
+        .btn-form {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-form:hover {
+            background-color: var(--primary-dark);
+            color: white;
+        }
+
+        /* whatsapp fixo */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.25);
+            z-index: 99;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #20ba5a;
+        }
+
+        .footer {
+            background-color: var(--secondary);
+            color: #ccc;
+            padding: 40px 5%;
+            text-align: center;
+            line-height: 1.8;
+        }
+        .footer i {
+            color: var(--primary);
+            margin: 0 5px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-container { grid-template-columns: 1fr; }
+            .hero-pain h1 { font-size: 2.4rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo"><i class="fas fa-hard-hat"></i> LÉO & CIA <span>construção</span></div>
+    <div class="header-contact"><i class="fas fa-phone-alt"></i> (22) 99999-9999</div>
+</div>
+
+<!-- HERO: dor + solução -->
+<div class="hero">
+    <div class="hero-container">
+        <div class="hero-pain">
+            <h2><i class="fas fa-exclamation-triangle" style="color:var(--primary); margin-right:8px;"></i>DORES DE QUEM CONSTRÓI</h2>
+            <h1>Construir ou reformar <span>vira pesadelo</span> sem uma equipe de confiança</h1>
+            <div class="pain-points">
+                <div class="pain-item"><span class="icon">!</span> Orçamento inflado ou “esquecem” de responder?</div>
+                <div class="pain-item"><span class="icon">!</span> Obra que parece não ter fim?</div>
+                <div class="pain-item"><span class="icon">!</span> Material sumindo e acabamento malfeito?</div>
+                <div class="pain-item"><span class="icon">!</span> Pedreiros que faltam e você fica refém?</div>
+            </div>
+        </div>
+        <div class="hero-solution">
+            <h3><i class="fas fa-check-circle" style="margin-right:8px;"></i> A RESPOSTA É LÉO & CIA</h3>
+            <p>Há 15 anos entregando obras impecáveis no prazo, com transparência radical e time próprio.</p>
+            <div class="solution-features">
+                <div class="feature"><i class="fas fa-file-signature"></i> Orçamento detalhado em 24h</div>
+                <div class="feature"><i class="fas fa-calendar-check"></i> Prazo cumprido: devolvemos 1%/dia</div>
+                <div class="feature"><i class="fas fa-receipt"></i> Notas fiscais de tudo que compramos</div>
+                <div class="feature"><i class="fas fa-people-carry-box"></i> Equipe fixa e registrada (nada de terceiros)</div>
+                <div class="feature"><i class="fas fa-shield-alt"></i> 5 anos de garantia contratual</div>
+            </div>
+            <button class="btn" onclick="document.getElementById('form').scrollIntoView({behavior: 'smooth'})">
+                QUERO ORÇAMENTO GRÁTIS <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- PROVA SOCIAL -->
+<div class="testimonials">
+    <h2 class="section-title">O QUE DIZEM <span>QUEM JÁ CONSTRUIU</span></h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card">
+            <div class="quote">❝</div>
+            <p>“Terminaram 2 meses antes do prazo e ainda consegui uma economia de 15% frente a outras propostas. Profissionais incríveis.”</p>
+            <div class="testimonial-author">
+                <div class="author-image">CS</div>
+                <div class="author-info">
+                    <h4>Carlos Silva</h4>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="quote">❝</div>
+            <p>“Reforma do escritório entregue em 18 dias, tudo limpo, educados e com nota fiscal. Indiquei para todos os meus sócios.”</p>
+            <div class="testimonial-author">
+                <div class="author-image">AM</div>
+                <div class="author-info">
+                    <h4>Ana Mendes</h4>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card">
+            <div class="quote">❝</div>
+            <p>“Fotos todos os dias no grupo da obra. Orçamento fechado e nenhuma surpresa. Transparência que conquista.”</p>
+            <div class="testimonial-author">
+                <div class="author-image">RP</div>
+                <div class="author-info">
+                    <h4>Roberto Pinto</h4>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVIÇOS COM ÍCONES -->
+<div class="services">
+    <h2 class="section-title" style="color:white;">NOSSOS <span>SERVIÇOS</span></h2>
+    <div class="services-grid">
+        <div class="service-item"><i class="fas fa-home"></i><h3>Construção residencial</h3><p>Casas, sobrados, alto padrão</p></div>
+        <div class="service-item"><i class="fas fa-building"></i><h3>Obras comerciais</h3><p>Lojas, escritórios, galpões</p></div>
+        <div class="service-item"><i class="fas fa-hammer"></i><h3>Reformas completas</h3><p>Parciais ou totais, com projeto</p></div>
+        <div class="service-item"><i class="fas fa-ruler-combined"></i><h3>Projetos & legalização</h3><p>Arquitetônico, estrutural, prefeitura</p></div>
+    </div>
+</div>
+
+<!-- FAQ (quebra objeções) -->
+<div class="faq">
+    <h2 class="section-title">RESPONDEMOS SUAS <span>DÚVIDAS</span></h2>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span><i class="fas fa-coins" style="color:var(--primary); margin-right:10px;"></i> O orçamento tem custo?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Zero. Visitamos o local, analisamos e entregamos tudo detalhado. Você só paga se aprovar.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span><i class="fas fa-clock" style="color:var(--primary); margin-right:10px;"></i> E se a obra atrasar?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Mais de 95% das obras entregues no prazo. Se houver atraso por nossa culpa, devolvemos 1% do valor por dia (está no contrato).</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span><i class="fas fa-cubes" style="color:var(--primary); margin-right:10px;"></i> Como garantir a qualidade dos materiais?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Todas as notas fiscais ficam com você. Acompanhe as entregas ou compre você mesmo — nós só executamos.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span><i class="fas fa-helmet-safety" style="color:var(--primary); margin-right:10px;"></i> Quem vai trabalhar na obra?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Equipe própria, registrada, com pelo menos 5 anos de casa. Nada de pegar “equipe de aluguel”.</div>
+    </div>
+    <div class="faq-item">
+        <div class="faq-question" onclick="toggleFAQ(this)"><span><i class="fas fa-file-contract" style="color:var(--primary); margin-right:10px;"></i> Contrato e garantia?</span> <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">Tudo formalizado: prazos, valores e garantia de 5 anos por escrito. Sem achismo, sem surpresas.</div>
+    </div>
+</div>
+
+<!-- URGÊNCIA / ESCASSEZ -->
+<div class="urgency">
+    <h3><i class="fas fa-calendar-exclamation"></i> ÚLTIMAS VAGAS PARA O MÊS</h3>
+    <p>Agenda com apenas 3 vagas para início imediato. As próximas só daqui a 90 dias.</p>
+    <a href="#form" class="btn-light" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">GARANTIR MINHA VAGA</a>
+</div>
+
+<!-- FORMULÁRIO FINAL -->
+<div class="final-cta" id="form">
+    <div class="final-container">
+        <h2>SOLICITE SEU <span>ORÇAMENTO</span></h2>
+        <p style="font-size:1.1rem; color:#4a5f73;">Preencha abaixo. Respondemos em até <strong>24h</strong> com um pré-orçamento.</p>
+        <form id="orcamentoForm" onsubmit="event.preventDefault(); alert('Recebemos seu pedido! Em breve entraremos em contato.');">
+            <div class="form-group"><input type="text" placeholder="Seu nome completo *" required></div>
+            <div class="form-group"><input type="tel" placeholder="WhatsApp com DDD *" required></div>
+            <div class="form-group"><input type="email" placeholder="E-mail (opcional)"></div>
+            <div class="form-group">
+                <select required>
+                    <option value="">Tipo de serviço *</option>
+                    <option>Construção do zero</option>
+                    <option>Reforma completa</option>
+                    <option>Reforma parcial</option>
+                    <option>Apenas projeto</option>
+                    <option>Acabamento / pintura</option>
+                </select>
+            </div>
+            <div class="form-group"><textarea placeholder="Conte um pouco sobre o que precisa... *" required></textarea></div>
+            <button type="submit" class="btn-form">QUERO ORÇAMENTO GRÁTIS <i class="fas fa-paper-plane" style="margin-left:8px;"></i></button>
+        </form>
+        <p style="margin-top:22px; color:#6c7e8f; font-size:0.9rem;"><i class="fas fa-lock" style="color:var(--primary);"></i> Dados protegidos. Não fazemos spam.</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p><i class="fas fa-hard-hat"></i> LÉO & CIA CONSTRUÇÃO CIVIL · 15 anos de confiança</p>
+    <p><i class="fas fa-phone-alt"></i> (22) 99999-9999 · <i class="fas fa-envelope"></i> orcamento@leocia.com.br</p>
+    <p><i class="fas fa-map-pin"></i> Rua das Construções, 123 · Centro · Macaé/RJ</p>
+    <p style="margin-top:30px; opacity:0.7;">© 2025 Léo e Cia · Todos os direitos reservados</p>
+</div>
+
+<!-- WHATSAPP FLOAT -->
+<div class="whatsapp-float" onclick="window.open('https://wa.me/5522999999999?text=Ol%C3%A1!%20Quero%20fazer%20um%20or%C3%A7amento%20com%20a%20L%C3%A9o%20e%20Cia','_blank')">
+    <i class="fab fa-whatsapp"></i>
+</div>
+
+<script>
+    function toggleFAQ(element) {
+        const answer = element.nextElementSibling;
+        const icon = element.querySelector('i.fa-chevron-down, i.fa-chevron-up');
+        if (answer.style.display === 'block') {
+            answer.style.display = 'none';
+            if (icon) { icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down'); }
+        } else {
+            answer.style.display = 'block';
+            if (icon) { icon.classList.remove('fa-chevron-down'); icon.classList.add('fa-chevron-up'); }
+        }
+    }
+    // feedback visual simples pro form
+    document.getElementById('orcamentoForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('✅ Pedido enviado! Nossa equipe retornará em até 24h pelo WhatsApp.');
+    });
+</script>
+</body>
+</html>
